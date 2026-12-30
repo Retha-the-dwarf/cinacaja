@@ -1,0 +1,2 @@
+
+/*A whole bunch of setup code because the float version of GLSL is actually a bit buggy.*/precision highp float;vec4 itf(ivec4 color_in){return vec4(color_in)/256;}ivec4 fti(vec4 color_in){return ivec4(color_in*256 + color_in/128);}ivec4 iTexel(Image tex, ivec2 coords){return fti(Texel(tex, vec2(coords)/love_ScreenSize.xy));}/*You must define: ivec4 ieffect(ivec4 color, Image tex, ivec2 texture_coords, ivec2 screen_coords)*/
