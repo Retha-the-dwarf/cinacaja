@@ -1,7 +1,7 @@
 
 ui = {}
 
-ui.debugMode = true
+ui.debugMode = false
 
 ffi = require("ffi")
 
