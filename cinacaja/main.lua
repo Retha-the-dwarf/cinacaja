@@ -18,8 +18,8 @@ ui.practice = require("practice")
 
 ui.width, ui.height = graphics.getDimensions()
 
-ui.element = require("element")
 ui.clickable = require("clickable")
+ui.element = require("element")
 
 function ui.exec(func, ...)
 	ui.canvas:renderTo(func, ...)

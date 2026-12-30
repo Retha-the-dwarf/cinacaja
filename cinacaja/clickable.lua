@@ -39,20 +39,20 @@ end
 
 local function clear()
 	fill(0, 0, 0, c.width, c.height)
-	for k in pairs(c.funcs) do
+	for k in pairs(funcs) do
 		funcs[k] = nil
 	end
 end
 
 local function get(x, y)
 	x, y = c.pos(x, y)
-	local v = c.mask[x][y]
+	local v = mask[x][y]
 	return v~=0 and v or nil
 end
 
 local function pos(value, nextValue, ...)
 	local f, F = math.floor, c.pixelsPerCell
-	return f(x/F), nextValue and pos(nextValue, ...)
+	return f(value/F), nextValue and pos(nextValue, ...)
 end
 
 function c.ready()
@@ -64,34 +64,8 @@ function c.tFuncMt.__call(args)
 	return args[1](unpack(args, 2, #args))
 end
 
-local function button(text, x, y, func, xMargin, yMargin)
-	xMargin = xMargin or 5
-	yMargin = yMargin or xMargin
-	local r,g,b,a = graphics.getColor()
-	local font = graphics.getFont()
-	x = x-xMargin
-	y = y-yMargin
-	local width, height = font:getWidth(text)+xMargin*2, font:getHeight()+yMargin*2
-	if type(func)=="table" then
-		setmetatable(func, c.tFuncMt)
-	end
-	
-	local new = graphics.newCanvas(width+10, height+10)
-	
-	new:renderTo(function()
-		graphics.setColor(r*1.1, g*1.1, b*1.1)
-		graphics.rectangle("fill", 0, 0, width+10, height+10, 25, 7.5)
-		graphics.setColor(r*0.9, g*0.9, b*0.9)
-		graphics.rectangle("fill", xMargin, yMargin, width, height, 20, 2.5)
-		graphics.setColor(1,1,1)
-		graphics.print(text, 5+xMargin/2, 5+yMargin/2)
-	end)
-	
-	local newID = c.new(x-5-width/2, y-5-height/2, width+10, height+10, func)
-	
-	return c.newElement(new,x-width/2-5,y-height/2-5,newID)
-end
-
+c.funcs = funcs
+c.list = list
 c.fill = fill
 c.new = new
 c.clear = clear
