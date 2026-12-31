@@ -36,8 +36,11 @@ function love.load()
 end
 
 function love.keypressed(key, scancode)
-	if key=="h" then
+	if ui.debugMode and key=="h"  key=="h" then
 		ui.intermission.run(ui.home)
+	end
+	if ui.keypressed then
+		ui.keypressed(key, scancode)
 	end
 end
 
