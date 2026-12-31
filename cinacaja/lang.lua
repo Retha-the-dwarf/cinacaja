@@ -23,12 +23,13 @@ local function get(character, size)
 	
 end
 
-local function compile(character, size)
+local function compile(character, size, rawsiz)
 	size = size or 1
+	rawsiz = rawsiz or 3
 	if not cache[character] then
 		cache[character] = {}
 	end
-	local new = cache[character][size] or newgraphics.newCanvas(3*size, 3*size, {format="r16f"})
+	local new = cache[character][size] or newgraphics.newCanvas(rawsiz*size, rawsiz*size, {format="r16f"})
 	new:renderTo(function()
 		graphics.clear(0,0,0,0)
 		graphics.setLineStyle("rough")
@@ -42,8 +43,13 @@ local function compile(character, size)
 	return new
 end
 
+local function print(text, x, y, fontsize)
+	ui.print(text, x, y)
+end
 
-lang.compile = compile
 lang.source = source
+lang.get = get
+lang.compile = compile
+lang.print = print
 
 return lang

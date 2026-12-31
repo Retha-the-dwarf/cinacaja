@@ -4,22 +4,26 @@ c.toggle = true
 c.pixelsPerCell = 1
 c.width = math.ceil(ui.width/c.pixelsPerCell)
 c.height = math.ceil(ui.height/c.pixelsPerCell)
-c.capacity = 256
-local mask = ffi.new("uint8_t["..c.width.."]["..c.height.."]")
+c.capacity = 255
+local mask = ffi.new("uint8_t["..(c.width).."]["..(c.height).."]")
 --c.shader = graphics.newShader("clickableshader.glsl")
 local funcs = {}
 ffi.cdef[[
-	typedef struct { uint16_t i, x, y, w, h; } clickable;
+	typedef struct { uint16_t x, y, X, Y; } clickable;
 ]]
 local list = ffi.new("clickable[?]", c.capacity)
 
 local function fill(ID, X, Y, W, H)
-	local W, H = W-1, H-1
+	W, H = math.min(W,c.width-1), math.min(H,c.height-1)
 	for x = X, W do
 		for y = Y, H do
 			mask[x][y] = ID
 		end
 	end
+end
+
+local function fillProxy(ID, proxyID)
+	fill(proxyID, list[ID].x, list[ID].y, list[ID].X, list[ID].Y)
 end
 
 local ppc = c.pixelsPerCell
@@ -29,12 +33,11 @@ local function new(x, y, w, h, func)
 	x,y,w,h = math.floor(x/ppc), math.floor(y/ppc), math.floor((x+w)/ppc), math.floor((y+h)/ppc)
 	fill(i, x, y, w, h)
 	funcs[i]=true and func
-	list[i].i=i
 	list[i].x=x
 	list[i].y=y
-	list[i].w=w
-	list[i].h=h
-	return true
+	list[i].X=w
+	list[i].Y=h
+	return i
 end
 
 local function clear()
@@ -51,8 +54,14 @@ local function get(x, y)
 end
 
 local function pos(value, nextValue, ...)
-	local f, F = math.floor, c.pixelsPerCell
-	return f(value/F), nextValue and pos(nextValue, ...)
+	if nextValue then
+		return math.floor(value/c.pixelsPerCell), pos(nextValue, ...)
+	end
+	return math.floor(value/c.pixelsPerCell)
+end
+
+local function refresh()
+	fill(0, 0, 0, c.width, c.height)
 end
 
 function c.ready()
@@ -67,10 +76,12 @@ end
 c.funcs = funcs
 c.list = list
 c.fill = fill
+c.fillProxy = fillProxy
 c.new = new
 c.clear = clear
 c.get = get
 c.pos = pos
+c.refresh = refresh
 
 
 return c

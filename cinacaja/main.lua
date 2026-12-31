@@ -1,7 +1,7 @@
 
 ui = {}
 
-ui.debugMode = false
+ui.debugMode = true
 
 ffi = require("ffi")
 
@@ -36,7 +36,7 @@ function love.load()
 end
 
 function love.keypressed(key, scancode)
-	if ui.debugMode and key=="h"  key=="h" then
+	if ui.debugMode and key=="h" then
 		ui.intermission.run(ui.home)
 	end
 	if ui.keypressed then
@@ -121,3 +121,6 @@ if ui.debugMode then --Cleanup code because I keep forgetting to close the progr
 		end
 	end
 end
+
+
+

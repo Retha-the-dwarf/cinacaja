@@ -1,6 +1,7 @@
 function love.conf(t)
 	do
 		local w = t.window
+		w.vsync = true
 		--w.width = 1920
 		--w.height = 1080
 		--w.borderless = true

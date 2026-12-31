@@ -11,14 +11,28 @@ local function new(canvas, x, y, ID)
 		canvas=canvas,
 		x=x,
 		y=y,
-		ID=ID
+		ID=type(ID)=="number" and ID or nil
 	}
 	setmetatable(new, e.eFuncMt)
 	return new
 end
 
-local function move(element)
-	
+local function move(element, X, Y)
+	element.x = X or element.x
+	element.y = Y or element.y
+	if element.ID then
+		local l, L = c.list, element.ID
+		
+		c.fillProxy(L, 0)
+		local x,y,w,h = element.x, element.y, element.x + element.canvas:getWidth(), element.y + element.canvas:getHeight()
+		x,y,w,h=c.pos(x,y,w,h)
+		l[L].x, l[L].y, l[L].X, l[L].Y = x,y,w,h
+		assert(l[L].x==x, "x")
+		assert(l[L].y==y, "y")
+		assert(l[L].X==w, "w")
+		assert(l[L].Y==h, "Y"..l[L].Y.."|"..h)
+		c.fill(L, l[L].x, l[L].y, l[L].X, l[L].Y)
+	end
 end
 
 local function button(text, x, y, func, xMargin, yMargin)
@@ -44,9 +58,9 @@ local function button(text, x, y, func, xMargin, yMargin)
 		graphics.print(text, 5+xMargin/2, 5+yMargin/2)
 	end)
 	
-	local newID = c.new(x-5-width/2, y-5-height/2, width+10, height+10, func)
+	local newID = c.new(x - 5 - width/2, y - 5 - height/2, width+10, height+10, func)
 	
-	return e.new(new,x-width/2-5,y-height/2-5,newID)
+	return e.new(new, x - width/2-5, y - height/2-5, newID)
 end
 
 e.new = new

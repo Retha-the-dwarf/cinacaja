@@ -1,7 +1,8 @@
 local home = {}
 
 local function update()
-	home.practiceButton.y = home.practiceButton.y*0.95 + home.practiceButton.originalY*0.05
+	--ui.clickable.refresh()
+	ui.element.move(home.practiceButton, nil, home.practiceButton.y*0.95 + home.practiceButton.originalY*0.05)
 end
 
 --[[
