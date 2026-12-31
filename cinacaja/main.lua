@@ -29,10 +29,6 @@ function ui.print(text, x, y)
 	return ui.exec(graphics.print, text, x, y)
 end
 
-function ui.drawTorbish(text, x, y, fontsize)
-	ui.print(text, x, y)
-end
-
 function love.load()
 	ui.canvas = graphics.newCanvas()
 	ui.exec(graphics.clear, 0, 0, 0)
@@ -122,6 +118,3 @@ if ui.debugMode then --Cleanup code because I keep forgetting to close the progr
 		end
 	end
 end
-
-
-
