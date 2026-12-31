@@ -21,4 +21,4 @@ rm love.exe
 rm lovec.exe
 rm love.ico
 cd ..
-REM "Install complete!"
+echo "Install complete!";
