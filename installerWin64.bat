@@ -20,5 +20,5 @@ copy /b love.exe+cinacaja.love cinacaja.exe
 rm love.exe
 rm lovec.exe
 rm love.ico
-echo "Install complete!"
 cd ..
+REM "Install complete!"
