@@ -8,9 +8,7 @@ c.capacity = 255
 local mask = ffi.new("uint8_t["..(c.width).."]["..(c.height).."]")
 --c.shader = graphics.newShader("clickableshader.glsl")
 local funcs = {}
-ffi.cdef[[
-	typedef struct { uint16_t x, y, X, Y; } clickable;
-]]
+ffi.cdef"typedef struct { uint16_t x, y, X, Y; } clickable;"
 local list = ffi.new("clickable[?]", c.capacity)
 
 local function fill(ID, X, Y, W, H)

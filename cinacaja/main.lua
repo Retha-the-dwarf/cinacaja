@@ -60,16 +60,26 @@ function love.update()
 	if ui.update then
 		ui.update()
 	end
+	if im.time > 75 then
+		im.timeDelta = -im.timeDelta
+		graphics.setShader()
+		im.switch()
+	end
 end
 
 function love.draw()
-	if ui.draw then
-		ui.exec(ui.draw)
-	end
+	
+	if ui.draw then ui.exec(ui.draw) end
+	
 	if ui.intermission.time>=0 then
 		ui.intermission.shader:send("time", ui.intermission.time)
 		graphics.setShader(ui.intermission.shader)
 		ui.intermission.time = ui.intermission.time + ui.intermission.timeDelta
+	end
+	if ui.intermission.time<0 then
+		ui.intermission.time = 0
+		ui.intermission.timeDelta = 0
+		if ui.ready then ui.ready() end
 	end
 	graphics.draw(ui.canvas)
 	graphics.setShader()
@@ -82,7 +92,7 @@ function love.draw()
 				if ID then
 					if ui.clickable.funcs[ID or 0] then
 						love.graphics.setColor(1,1,1)
-					else
+						else
 						love.graphics.setColor(1,0,0)
 					end
 					graphics.points(x,y)

@@ -32,7 +32,6 @@ local function init()
 	ui.exec(home.initdraw)
 	graphics.setColor(0.4, 0.7, 0.5)
 	home.practiceButton = ui.element.button("practice", ui.width/2, ui.height/2, {ui.intermission.run, ui.practice})
-	home.practiceButton.originalY = home.practiceButton.y
 	home.practiceButton.y = ui.height
 end
 

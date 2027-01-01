@@ -1,15 +1,9 @@
 local im = {}
 
-im.time = -1
+im.time = -0.01
 im.shader = graphics.newShader("imshader.glsl")
 
-local function update()
-	if im.time > 75 then
-		im.timeDelta = -im.timeDelta
-		graphics.setShader()
-		im.switch()
-	end
-end
+
 local function switch(endTable)
 	if type(endTable)=="function" then endTable() end
 	(endTable or im.endTable).init()
@@ -17,10 +11,12 @@ end
 
 local function run(endTable, speed)
 	endTable = type(endTable)=="string" and ui[endTable] or endTable
+	ui.ready = endTable.ready
 	local preExist = im.endTable ~= endTable
-	im.endTable, ui.update, ui.draw = endTable, update, draw
+	
+	im.endTable
 	im.time = 0
-	im.timeDelta = speed or 1
+	im.timeDelta = speed or 2
 	return preExist
 end
 
