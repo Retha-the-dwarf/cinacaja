@@ -60,6 +60,7 @@ function love.update()
 	if ui.update then
 		ui.update()
 	end
+	local im = ui.intermission
 	if im.time > 75 then
 		im.timeDelta = -im.timeDelta
 		graphics.setShader()

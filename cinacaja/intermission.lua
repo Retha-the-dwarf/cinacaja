@@ -14,7 +14,7 @@ local function run(endTable, speed)
 	ui.ready = endTable.ready
 	local preExist = im.endTable ~= endTable
 	
-	im.endTable
+	im.endTable = endTable
 	im.time = 0
 	im.timeDelta = speed or 2
 	return preExist

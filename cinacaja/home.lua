@@ -25,8 +25,8 @@ local function initdraw()
 end
 
 local function init()
-	ui.update = home.update
 	ui.draw = home.draw
+	if ui.update == update then ui.update = nil end
 	
 	ui.clickable.clear()
 	ui.exec(home.initdraw)
@@ -35,8 +35,13 @@ local function init()
 	home.practiceButton.y = ui.height
 end
 
+local function ready()
+	ui.update = home.update
+end
+
 home.update = update
 home.draw = draw
+home.ready = ready
 home.initdraw = initdraw
 home.init = init
 
