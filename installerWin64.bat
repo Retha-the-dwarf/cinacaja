@@ -1,3 +1,4 @@
+MOVE cinacaja\cncj.log cncj.log
 RD /S /Q cinacaja
 REM Retrieving Löve2D
 CURL -o love.zip -LG "https://github.com/love2d/love/releases/download/11.5/love-11.5-win64.zip"
@@ -25,4 +26,6 @@ DEL cinacaja.love
 DEL love.exe
 DEL lovec.exe
 CD ..
+Echo Installed Cinacaja.>>cncj.log
+MOVE cncj.log cinacaja/cncj.log
 REM Installation complete!
